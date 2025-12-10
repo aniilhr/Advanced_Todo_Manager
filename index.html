@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Advanced Todo Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1>Todo Manager</h1>
+        <button id="exportBtn" class="secondary-btn small">Export JSON</button>
+        <label class="import-label small">
+          Import JSON
+          <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+      </header>
+
+      <section class="sidebar-section">
+        <h2>Smart Lists</h2>
+        <ul id="smartListContainer" class="list-list">
+          <!-- Smart lists rendered by JS -->
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <div class="section-header">
+          <h2>My Lists</h2>
+          <button id="addListBtn" class="primary-btn small">+ New</button>
+        </div>
+        <ul id="listContainer" class="list-list">
+          <!-- User lists rendered by JS -->
+        </ul>
+
+        <div class="archived-toggle">
+          <label>
+            <input type="checkbox" id="showArchivedToggle" />
+            Show archived lists
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="current-list-info">
+          <span id="currentListIcon" class="list-icon"></span>
+          <h2 id="currentListTitle">Loading...</h2>
+          <span id="currentListBadge" class="badge"></span>
+        </div>
+        <div class="main-header-actions">
+          <button id="renameListBtn" class="secondary-btn">Rename</button>
+          <button id="listIconBtn" class="secondary-btn">Set Icon</button>
+          <button id="listColorBtn" class="secondary-btn">Color</button>
+          <button id="archiveListBtn" class="secondary-btn">Archive</button>
+          <button id="deleteListBtn" class="danger-btn">Delete</button>
+          <input type="color" id="hiddenColorPicker" style="display:none" />
+        </div>
+      </header>
+
+      <section class="new-todo-section">
+        <h3>Add Todo</h3>
+        <form id="newTodoForm" class="todo-form">
+          <input type="text" id="todoTitle" placeholder="Todo title" required />
+          <textarea id="todoDescription" placeholder="Notes / description (optional)"></textarea>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="todoDueDate">Due date</label>
+              <input type="date" id="todoDueDate" />
+            </div>
+            <div class="form-group">
+              <label for="todoReminder">Reminder</label>
+              <input type="datetime-local" id="todoReminder" />
+            </div>
+            <div class="form-group">
+              <label for="todoPriority">Priority</label>
+              <select id="todoPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">Add Todo</button>
+        </form>
+      </section>
+
+      <section class="bulk-section" id="bulkSection" hidden>
+        <div class="bulk-info">
+          <span id="bulkCount">0 selected</span>
+        </div>
+        <div class="bulk-actions">
+          <button id="bulkSelectAllBtn" class="secondary-btn small">Select All</button>
+          <button id="bulkClearBtn" class="secondary-btn small">Clear</button>
+          <button id="bulkCompleteBtn" class="primary-btn small">Complete</button>
+          <button id="bulkUncompleteBtn" class="secondary-btn small">Uncomplete</button>
+          <button id="bulkDeleteBtn" class="danger-btn small">Delete</button>
+          <select id="bulkMoveSelect" class="small">
+            <option value="">Move to list...</option>
+          </select>
+          <select id="bulkPrioritySelect" class="small">
+            <option value="">Set priority...</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="todo-list-section">
+        <div id="emptyState" class="empty-state" hidden>
+          No todos here yet. Add your first one above!
+        </div>
+        <ul id="todoList" class="todo-list">
+          <!-- Todos rendered by JS -->
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
